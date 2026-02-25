@@ -10,6 +10,8 @@ services:
       - MCP_HOST=${MCP_HOST:-0.0.0.0}
       - MCP_PORT=${MCP_PORT:-8000}
       - DATAGOUV_API_ENV=${DATAGOUV_API_ENV:-prod}
+      - MATOMOT_SITE_ID=${MATOMOT_SITE_ID}
+      - MATOMOT_AUTH=${MATOMOT_AUTH}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import os, urllib.request; port = os.getenv('MCP_PORT', '8000'); urllib.request.urlopen(f'http://localhost:{port}/mcp')"]
